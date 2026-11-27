@@ -529,6 +529,11 @@ in {
         Port = 55590;
         IdentityFile = "~/.ssh/keys/secret_deployments_key";
       };
+      "nash_server" = {
+        HostName = "192.168.0.162";
+        Port = 22;
+        IdentityFile = "~/.ssh/keys/nash_server";
+      };
 
       # Local devices
       "raspberry" = {
@@ -538,6 +543,11 @@ in {
         HostName = "192.168.1.150";
         User = "u0_a269";
         Port = 8022;
+      };
+      "andrew_raspberry" = {
+        HostName = "192.168.0.112";
+        Port = 22;
+        IdentityFile = "~/.ssh/keys/andrew_raspberry";
       };
     };
   };
