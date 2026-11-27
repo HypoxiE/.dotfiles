@@ -47,7 +47,10 @@
     system = "x86_64-linux";
     pkgs = import nixpkgs {
       inherit system;
-      overlays = [nur.overlays.default neu-nix.overlays.default];
+      overlays = [
+        nur.overlays.default
+        neu-nix.overlays.default
+      ];
       config = {
         allowUnfree = true;
       };
@@ -71,6 +74,7 @@
             _module.args.host = hostname;
 
             home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "backup";
 
             home-manager.sharedModules = [
               spicetify-nix.homeManagerModules.default

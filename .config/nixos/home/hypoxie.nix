@@ -18,10 +18,35 @@
     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton10-34/GE-Proton10-34.tar.gz";
     sha256 = "sha256-UcWAtmqDPHOZj+APBxfurFcZdlQECi8u1RiePuaNdz0=";
   };
-  fastfetchLogo = builtins.path {
-    name = "fastfetch-logo.png";
-    path = ../assets/nwixowos.png;
+  fastfetchPatch = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/yunfachi/NixOwOS/master/overlays/fastfetch/create_nixowos_logo.patch";
+    hash = "sha256-vk2utdrkiQRP20borVsKYZOiBvkRX2s3Ikdl0XyeXuA=";
   };
+
+  fastfetchLogo =
+    pkgs.runCommand "nixowos-fastfetch-logo.txt" {
+      nativeBuildInputs = [pkgs.patch];
+    } ''
+      mkdir -p src/logo/ascii/n
+
+      patch --batch --forward -p1 < ${fastfetchPatch} \
+        || test -s src/logo/ascii/n/nixowos.txt
+
+      cp src/logo/ascii/n/nixowos.txt "$out"
+    '';
+  fastfetchPackage = pkgs.writeShellScriptBin "fastfetch" ''
+    if [ -n "''${KITTY_WINDOW_ID:-}" ] || [ "''${TERM:-}" = "xterm-kitty" ]; then
+      exec ${pkgs.fastfetch}/bin/fastfetch \
+        --logo-color-1 '#5277c3' \
+        --logo-color-2 '#7ebae4' \
+        --logo-color-3 '#df90af' \
+        --logo-color-4 '#2d789e' \
+        --logo-color-5 '#5f92d3' \
+        "$@"
+    else
+      exec ${pkgs.fastfetch}/bin/fastfetch "$@"
+    fi
+  '';
 in {
   imports = [
     ../../hypr/hyprland.nix
@@ -329,10 +354,12 @@ in {
 
   programs.fastfetch = {
     enable = true;
+    package = fastfetchPackage;
 
     settings = {
       logo = {
-        type = "kitty";
+        type = "file";
+        # type = "kitty";
         source = "${fastfetchLogo}";
       };
       modules = [
@@ -396,52 +423,6 @@ in {
       epkgs.go-mode
     ];
   };
-
-  # programs.vscode = {
-  # 	enable = true;
-  # 	#package = pkgs.vscode.fhs;
-
-  # 	profiles.default.extensions = with pkgs.vscode-extensions; [
-  # 		ms-toolsai.jupyter
-  # 		ms-toolsai.vscode-jupyter-cell-tags
-  # 		ms-toolsai.vscode-jupyter-slideshow
-  # 		ms-toolsai.jupyter-keymap
-  # 		#ms-toolsai.jupyter-renderers
-  #
-  # 		bbenoist.nix
-  # 		arrterian.nix-env-selector
-  # 		ms-vscode.cpptools
-  # 		ms-vscode.cmake-tools
-
-  # 		rust-lang.rust-analyzer
-  # 		golang.go
-
-  # 		ms-python.python
-  # 		ms-python.vscode-pylance
-  # 		ms-python.debugpy
-
-  # 		james-yu.latex-workshop
-  # 	]++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-  # 		{
-  # 			name = "save-as-root";
-  # 			publisher = "yy0931";
-  # 			version = "1.12.0";
-  # 			sha256 = "fGYqT7emOL14p3LfAaR4CaxUkTYHbopIOc25TC248r4=";
-  # 		}
-  # 		{
-  # 			name = "yuck";
-  # 			publisher = "eww-yuck";
-  # 			version = "0.0.3";
-  # 			sha256 = "DITgLedaO0Ifrttu+ZXkiaVA7Ua5RXc4jXQHPYLqrcM=";
-  # 		}
-  # 		{
-  # 			name = "csv";
-  # 			publisher = "repreng";
-  # 			version = "1.3.0";
-  # 			sha256 = "wrbrArOWHxpjJh8/TQ4YJpz6B3F+WgI5C2bSGUYmfPM=";
-  # 		}
-  # 	];
-  # };
 
   home.sessionVariables = {
     XCURSOR_THEME = "Hatsune Miku";
@@ -510,6 +491,54 @@ in {
 
     Install = {
       WantedBy = ["default.target"];
+    };
+  };
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+
+    settings = {
+      "*" = {
+        User = "hypoxie";
+        ForwardAgent = false;
+        AddKeysToAgent = "no";
+        Compression = false;
+        ServerAliveInterval = 60;
+        ServerAliveCountMax = 3;
+        HashKnownHosts = false;
+        UserKnownHostsFile = "~/.ssh/known_hosts";
+        ControlMaster = "no";
+        ControlPath = "~/.ssh/master-%r@%n:%p";
+        ControlPersist = "no";
+
+        # Your settings
+        SetEnv = {
+          TERM = "xterm";
+        };
+      };
+
+      # Global configs
+      "ru_vpn" = {
+        HostName = "130.49.143.104";
+        Port = 55590;
+        IdentityFile = "~/.ssh/keys/ru_vpn_server";
+      };
+      "s_d" = {
+        HostName = "178.208.65.47";
+        Port = 55590;
+        IdentityFile = "~/.ssh/keys/secret_deployments_key";
+      };
+
+      # Local devices
+      "raspberry" = {
+        HostName = "192.168.1.100";
+      };
+      "phone_realme" = {
+        HostName = "192.168.1.150";
+        User = "u0_a269";
+        Port = 8022;
+      };
     };
   };
 
