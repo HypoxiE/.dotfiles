@@ -6,6 +6,9 @@
   ...
 }:
 lib.mkIf (host == "hynix") {
+  services.lact.enable = true;
+  hardware.amdgpu.overdrive.enable = true;
+
   swapDevices = [
     {
       device = "/swap/swapfile";

@@ -457,6 +457,9 @@ in {
     udiskie
     mangohud
     qbittorrent
+
+    advcpmv # for progressbar in cp and mv
+    rsync
   ];
 
   fonts.packages = with pkgs; [
@@ -537,6 +540,9 @@ in {
       shd = "shutdown";
       off = "poweroff";
       hb = "sudo systemctl hibernate";
+
+      cp = "cp -g";
+      mv = "mv -g";
     };
 
     shellInit = ''
