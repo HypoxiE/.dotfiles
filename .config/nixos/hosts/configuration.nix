@@ -458,7 +458,6 @@ in {
     mangohud
     qbittorrent
 
-    advcpmv # for progressbar in cp and mv
     rsync
   ];
 
@@ -586,6 +585,13 @@ in {
       }
       open() {
       	xdg-open "$@" & disown
+      }
+
+      cp() {
+        rsync -ah --info=progress2 "$@"
+      }
+      mv() {
+        rsync -ah --info=progress2 --remove-source-files "$@"
       }
     '';
 
