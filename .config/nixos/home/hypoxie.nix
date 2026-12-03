@@ -85,6 +85,33 @@ in {
 
       mode = "0600";
     };
+
+    secrets."servers_ip_addresses/ru_vpn" = {};
+    secrets."servers_ip_addresses/s_d" = {};
+    secrets."servers_ip_addresses/nash_server" = {};
+    secrets."servers_ip_addresses/raspberry" = {};
+    secrets."servers_ip_addresses/phone_realme" = {};
+    secrets."servers_ip_addresses/andrew_raspberry" = {};
+
+    templates."ssh-hosts".content = ''
+      Host ru_vpn
+        HostName ${config.sops.placeholder."servers_ip_addresses/ru_vpn"}
+
+      Host s_d
+        HostName ${config.sops.placeholder."servers_ip_addresses/s_d"}
+
+      Host nash_server
+        HostName ${config.sops.placeholder."servers_ip_addresses/nash_server"}
+
+      Host raspberry
+        HostName ${config.sops.placeholder."servers_ip_addresses/raspberry"}
+
+      Host phone_realme
+        HostName ${config.sops.placeholder."servers_ip_addresses/phone_realme"}
+
+      Host andrew_raspberry
+        HostName ${config.sops.placeholder."servers_ip_addresses/andrew_raspberry"}
+    '';
   };
 
   systemd.user.services.rclone-yandex = {
@@ -476,6 +503,9 @@ in {
   xdg.configFile."udiskie/config.yml".text = ''
     mount_options:
       - options: sync
+    device_config:
+      - id_uuid: "4d175447-f05f-47b8-9453-e67685571393"
+        ignore: true
   '';
 
   systemd.user.services.ydotoold = {
@@ -497,6 +527,10 @@ in {
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
+
+    includes = [
+      config.sops.templates."ssh-hosts".path
+    ];
 
     settings = {
       "*" = {
@@ -520,32 +554,32 @@ in {
 
       # Global configs
       "ru_vpn" = {
-        HostName = "130.49.143.104";
+        # HostName = "130.49.143.104";
         Port = 55590;
         IdentityFile = "~/.ssh/keys/ru_vpn_server";
       };
       "s_d" = {
-        HostName = "178.208.65.47";
+        # HostName = "178.208.65.47";
         Port = 55590;
         IdentityFile = "~/.ssh/keys/secret_deployments_key";
       };
       "nash_server" = {
-        HostName = "192.168.0.162";
+        # HostName = "192.168.0.162";
         Port = 22;
         IdentityFile = "~/.ssh/keys/nash_server";
       };
 
       # Local devices
       "raspberry" = {
-        HostName = "192.168.1.100";
+        # HostName = "192.168.1.100";
       };
       "phone_realme" = {
-        HostName = "192.168.1.150";
+        # HostName = "192.168.1.150";
         User = "u0_a269";
         Port = 8022;
       };
       "andrew_raspberry" = {
-        HostName = "192.168.0.112";
+        # HostName = "192.168.0.112";
         Port = 22;
         IdentityFile = "~/.ssh/keys/andrew_raspberry";
       };
