@@ -554,32 +554,26 @@ in {
 
       # Global configs
       "ru_vpn" = {
-        # HostName = "130.49.143.104";
         Port = 55590;
         IdentityFile = "~/.ssh/keys/ru_vpn_server";
       };
       "s_d" = {
-        # HostName = "178.208.65.47";
         Port = 55590;
         IdentityFile = "~/.ssh/keys/secret_deployments_key";
       };
       "nash_server" = {
-        # HostName = "192.168.0.162";
         Port = 22;
         IdentityFile = "~/.ssh/keys/nash_server";
       };
 
       # Local devices
       "raspberry" = {
-        # HostName = "192.168.1.100";
       };
       "phone_realme" = {
-        # HostName = "192.168.1.150";
         User = "u0_a269";
         Port = 8022;
       };
       "andrew_raspberry" = {
-        # HostName = "192.168.0.112";
         Port = 22;
         IdentityFile = "~/.ssh/keys/andrew_raspberry";
       };
