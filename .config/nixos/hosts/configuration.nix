@@ -46,7 +46,6 @@ in {
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nix.settings.trusted-users = ["root" "hypoxie"];
 
-  boot.binfmt.addEmulatedSystemsToNixSandbox = false;
   boot.binfmt.emulatedSystems = [
     "aarch64-linux"
   ];
