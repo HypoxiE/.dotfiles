@@ -591,7 +591,7 @@ in {
       cp() {
         rsync -ah --info=progress2 "$@"
       }
-      mv() {
+      mvr() {
         rsync -ah --info=progress2 --remove-source-files "$@"
       }
     '';
