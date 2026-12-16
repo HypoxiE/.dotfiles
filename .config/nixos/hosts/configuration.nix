@@ -119,38 +119,6 @@ in {
 
   networking.hostName = host;
 
-  # systemd.mounts = [
-  #   {
-  #     what = "192.168.1.100:/data/shared";
-  #     where = "/shared";
-  #     type = "nfs";
-  #     options = "nfsvers=4.2,noatime";
-  #   }
-  # ];
-
-  # systemd.automounts = [
-  #   {
-  #     where = "/shared";
-  #     wantedBy = ["multi-user.target"];
-  #   }
-  # ];
-
-  # fileSystems."/shared" = {
-  #   device = "192.168.1.100:/data/shared";
-  #   fsType = "nfs";
-
-  #   options = [
-  #     "nfsvers=4.2"
-  #     "x-systemd.automount"
-  #     "noatime"
-  #     "nofail"
-  #     "noauto"
-
-  #     "x-systemd.mount-timeout=5s"
-  #     "x-systemd.idle-timeout=60"
-  #   ];
-  # };
-
   systemd.tmpfiles.rules = [
     "d /swap 0755 root root -"
     "d /shared 2775 root shared -"
@@ -178,6 +146,7 @@ in {
   #	};
   #};
   networking = {
+    resolvconf.dnsExtensionMechanism = false;
     wireless.iwd = {
       enable = true;
 
@@ -540,9 +509,6 @@ in {
       shd = "shutdown";
       off = "poweroff";
       hb = "sudo systemctl hibernate";
-
-      cp = "cp -g";
-      mv = "mv -g";
     };
 
     shellInit = ''
