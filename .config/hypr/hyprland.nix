@@ -341,24 +341,28 @@ in {
         {_args = ["HYPRCURSOR_SIZE" "24"];}
       ];
 
-      monitor = [
-        {
-          output = "eDP-1";
-          mode = "1920x1080@60.01";
-          position = "0x0";
-          scale = 1;
-        }
-        # {
-        #   output = "HDMI-A-1";
-        #   mode = "1366x768@74.97";
-        #   mirror = "eDP-1";
-        # }
-        {
-          output = "HDMI-A-1";
-          mode = "1920x1080@74.97";
-          mirror = "eDP-1";
-        }
-      ];
+      monitor =
+        if host == "hypoxlaptop"
+        then [
+          {
+            output = "eDP-1";
+            mode = "1920x1080@60.01";
+            position = "0x0";
+            scale = 1;
+          }
+          {
+            output = "HDMI-A-1";
+            mirror = "eDP-1";
+          }
+        ]
+        else [
+          {
+            output = "HDMI-A-1";
+            mode = "1920x1080@74.97";
+            position = "0x0";
+            scale = 1;
+          }
+        ];
 
       bind =
         (map (n: {
