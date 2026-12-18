@@ -131,6 +131,7 @@ in {
   imports = [
     ./networking/v2raya.nix
     ./networking/dns.nix
+    ./networking/nftables.nix
 
     ./specific/specific-hynix.nix
     ./specific/specific-laptop.nix
@@ -571,31 +572,6 @@ in {
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  networking.firewall = {
-    allowedTCPPorts = [
-      22000 #syncthing
-      10801 #tor socks proxy
-      2017 #v2raya
-      5081 #file caching server
-      8000 #base opened
-      22 #openssh
-    ];
-    allowedUDPPorts = [
-      22000 #syncthing
-      21027 #syncthing
-      8000 # base opened
-    ];
-    checkReversePath = "loose";
-    trustedInterfaces = ["virbr*" "Mihomo"];
-  };
-
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-  networking.nftables.enable = true;
-
-  #networking.firewall.interfaces."lo".allowed = true;
 
   virtualisation.docker.enable = true;
   virtualisation.docker.autoPrune.enable = true;
