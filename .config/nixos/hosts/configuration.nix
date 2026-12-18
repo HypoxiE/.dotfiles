@@ -129,7 +129,8 @@ in {
   ];
 
   imports = [
-    ./v2raya.nix
+    ./networking/v2raya.nix
+    ./networking/dns.nix
 
     ./specific/specific-hynix.nix
     ./specific/specific-laptop.nix
