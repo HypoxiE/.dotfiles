@@ -117,8 +117,6 @@ in {
   boot.tmp.useTmpfs = true;
   boot.tmp.zramSettings.zram-size = "min(ram / 2, 512)";
 
-  networking.hostName = host;
-
   systemd.tmpfiles.rules = [
     "d /swap 0755 root root -"
     "d /shared 2775 root shared -"
@@ -132,6 +130,7 @@ in {
     ./networking/v2raya.nix
     ./networking/dns.nix
     ./networking/nftables.nix
+    ./networking/networking.nix
 
     ./specific/specific-hynix.nix
     ./specific/specific-laptop.nix
@@ -147,27 +146,6 @@ in {
   #		wifi.backend = "iwd";
   #	};
   #};
-  networking = {
-    resolvconf.dnsExtensionMechanism = false;
-    wireless.iwd = {
-      enable = true;
-
-      settings = {
-        General = {
-          EnableNetworkConfiguration = true;
-        };
-
-        Station = {
-          PowerSave = false;
-        };
-      };
-    };
-  };
-
-  networking.bridges.whonix-br.interfaces = [];
-  networking.interfaces.whonix-br.useDHCP = false;
-  networking.firewall.interfaces.whonix-br.allowedTCPPorts = [];
-  networking.firewall.interfaces.whonix-br.allowedUDPPorts = [];
 
   boot.kernel.sysctl = {
     "net.ipv6.conf.whonix-br.disable_ipv6" = 1;
@@ -178,17 +156,6 @@ in {
   # Set your time zone.
   time.timeZone = "Europe/Moscow";
   # time.timeZone = "Asia/Jakarta";
-
-  # Configure network proxy if necessary
-  networking.proxy = {
-    # default = "socks5h://10.245.48.119:65000";
-    # httpProxy = "http://10.245.48.119:65001";
-    # httpsProxy = "http://10.245.48.119:65001";
-    # default = "socks5://127.0.0.1:10800";
-    # httpProxy = "http://127.0.0.1:10800";
-    # httpsProxy = "http://127.0.0.1:10800";
-    # noProxy = "127.0.0.1,localhost,internal.domain";
-  };
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
