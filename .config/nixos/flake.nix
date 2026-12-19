@@ -83,7 +83,7 @@
             ];
 
             home-manager.extraSpecialArgs = {
-              inherit pkgs hostname;
+              inherit pkgs hostname spicetify-nix;
               host = hostname;
             };
 
