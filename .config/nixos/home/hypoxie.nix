@@ -23,6 +23,8 @@ in {
 
     ./spicetify.nix
 
+    ./gtk.nix
+
     ./games.nix
   ];
 
