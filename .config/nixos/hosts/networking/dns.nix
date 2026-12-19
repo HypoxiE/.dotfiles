@@ -1,17 +1,17 @@
 {lib, ...}: {
   services.smartdns = {
     enable = true;
-    bindPort = 5300;
+    bindPort = 53;
 
     settings = {
       bind = [
-        "127.0.0.1:5300"
-        "[::1]:5300"
+        "127.0.0.1:53"
+        "[::1]:53"
       ];
 
       bind-tcp = [
-        "127.0.0.1:5300"
-        "[::1]:5300"
+        "127.0.0.1:53"
+        "[::1]:53"
       ];
 
       cache-size = 4096;

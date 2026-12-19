@@ -30,8 +30,8 @@
           policy accept;
 
           # Redirect all outgoing DNS requests to SmartDNS
-          udp dport 53 counter redirect to :5300
-          tcp dport 53 counter redirect to :5300
+          udp dport 53 counter redirect to :53
+          tcp dport 53 counter redirect to :53
         }
       '';
     };
