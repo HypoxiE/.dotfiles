@@ -431,6 +431,9 @@ in {
     qbittorrent
 
     rsync
+
+    xorriso #for iso generate
+    tcpdump
   ];
 
   fonts.packages = with pkgs; [
