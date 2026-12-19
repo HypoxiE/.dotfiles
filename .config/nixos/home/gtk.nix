@@ -1,8 +1,6 @@
-{
-  other-pkgs,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: let
+  other-pkgs = import ./build_pksg.nix {inherit pkgs;};
+in {
   gtk = {
     enable = true;
     cursorTheme = {
