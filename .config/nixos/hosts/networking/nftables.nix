@@ -15,7 +15,7 @@
       8000 # base opened
     ];
     checkReversePath = "loose";
-    trustedInterfaces = ["virbr*" "Mihomo"];
+    trustedInterfaces = ["virbr*"];
   };
 
   networking.nftables = {
@@ -30,8 +30,8 @@
           policy accept;
 
           # Redirect all outgoing DNS requests to SmartDNS
-          udp dport 53 counter redirect to :53
-          tcp dport 53 counter redirect to :53
+          udp dport 53 counter redirect to :5300
+          tcp dport 53 counter redirect to :5300
         }
       '';
     };

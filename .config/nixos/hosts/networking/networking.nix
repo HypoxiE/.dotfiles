@@ -2,7 +2,6 @@
   networking.hostName = host;
   networking = {
     resolvconf.dnsExtensionMechanism = false;
-    nameservers = ["127.0.0.1"];
     wireless.iwd = {
       enable = true;
 
