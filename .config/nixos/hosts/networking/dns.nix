@@ -62,6 +62,10 @@
 
           "[/su/]sdns://AgcAAAAAAAAACTc3Ljg4LjguOAAZY29tbW9uLmRvdC5kbnMueWFuZGV4Lm5ldAovZG5zLXF1ZXJ5"
         ];
+
+        cache_optimistic = true;
+
+        aaaa_disabled = true;
       };
     };
   };
