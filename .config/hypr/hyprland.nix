@@ -131,6 +131,9 @@ in {
             inactive_border = lib.generators.mkLuaInline "{colors = {colors.inactive_border_color_1, colors.inactive_border_color_2}, angle = 45}";
           };
         };
+        dwindle = {
+          preserve_split = true;
+        };
         xwayland = {
           force_zero_scaling = true;
         };

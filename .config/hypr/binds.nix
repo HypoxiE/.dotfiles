@@ -11,7 +11,7 @@
   # codeG = "code:42";
   # codeH = "code:43";
   # codeI = "code:31";
-  # codeJ = "code:44";
+  codeJ = "code:44";
   # codeK = "code:45";
   # codeL = "code:46";
   codeM = "code:58";
@@ -115,6 +115,10 @@ in [
   {
     key = "${mainMod} + ${codeW}";
     action = "hl.dsp.submap(\"windowControl\")";
+  }
+  {
+    key = "${mainMod} + ${codeJ}";
+    action = "hl.dsp.layout(\"togglesplit\")";
   }
 
   # programs run
