@@ -15,6 +15,7 @@ in {
 
     ./ssh.nix
     ./emacs.nix
+    ./udiskie.nix
 
     ./browsers/zen-browser.nix
     ./browsers/firefox.nix
@@ -83,13 +84,6 @@ in {
       "text/plain" = ["emacsclient.desktop"];
     };
   };
-  xdg.configFile."udiskie/config.yml".text = ''
-    mount_options:
-      - options: sync
-    device_config:
-      - id_uuid: "4d175447-f05f-47b8-9453-e67685571393"
-        ignore: true
-  '';
 
   home.packages = with pkgs; [
     (import ./python.nix {inherit pkgs;})
