@@ -105,6 +105,7 @@ in {
 
   programs.bash.enable = false;
   programs.hyprland.enable = true;
+  programs.hyprlock.enable = true;
   programs.steam.enable = true;
   programs.xwayland.enable = true;
   # programs.starship.enable = true;

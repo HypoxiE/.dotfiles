@@ -7,7 +7,8 @@
   other-pkgs = import ./build_pksg.nix {inherit pkgs;};
 in {
   imports = [
-    ../../hypr/hyprland.nix
+    ./hypr/hyprland.nix
+    ./hypr/hyprlock.nix
 
     ./fastfetch.nix
 
