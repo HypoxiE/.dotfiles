@@ -73,7 +73,7 @@
         IdentityFile = "~/.ssh/keys/secret_deployments_key";
       };
       "nash_server" = {
-        Port = 22;
+        Port = 18447;
         IdentityFile = "~/.ssh/keys/nash_server";
       };
 
